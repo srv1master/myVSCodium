@@ -38,6 +38,26 @@ Ein vollständig vorkonfiguriertes VSCodium-Setup in einem Docker-Container mit 
 4. Öffne deinen Browser und gehe zu:
    `http://localhost:8082`
 
+## Zugriff & Nutzung
+
+### Web-Zugriff (noVNC)
+Über den Browser unter `http://localhost:8082`. Dies ist der Standardweg, um die grafische Oberfläche von VSCodium zu nutzen.
+
+### SSH-Zugriff
+Der Container verfügt über einen integrierten SSH-Server für Terminal-Zugriff oder Remote-Development.
+
+- **Port**: 2226 (Standard, konfigurierbar über `SSH_PORT` in `.env`)
+- **Benutzer**: `root`
+- **Passwort**: `codepass` (Standard, konfigurierbar über `ROOT_PASSWORD` in `.env`)
+
+**Verbindung via Terminal:**
+```bash
+ssh -p 2226 root@localhost
+```
+
+**Remote Development (VS Code/Codium lokal):**
+Du kannst dich von deinem lokalen Rechner aus über die Extension "Remote - SSH" direkt mit dem Container verbinden, um Dateien zu bearbeiten.
+
 ## Konfiguration
 
 Die Konfiguration erfolgt hauptsächlich über die `.env` Datei:
