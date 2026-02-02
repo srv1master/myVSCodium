@@ -1,0 +1,15 @@
+services:
+  codium:
+    build: .
+    container_name: ${CONTAINER_NAME:-myVSCodium}
+    env_file: .env
+    volumes:
+      - ./config:/root/.config/VSCodium
+      - ./extensions:/root/.vscode-oss/extensions
+      - ./workspace:/root/workspace
+      - ./devilspie2:/root/.config/devilspie2
+    ports:
+      - "${SSH_PORT:-2226}:22"
+      - "${VNC_PORT:-8082}:8082"
+    restart: unless-stopped
+    shm_size: '2gb'

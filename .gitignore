@@ -1,0 +1,6 @@
+.env
+*.log
+config/
+extensions/
+workspace/
+.DS_Store
